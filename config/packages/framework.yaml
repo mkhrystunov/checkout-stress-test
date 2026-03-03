@@ -5,6 +5,12 @@ framework:
     # Note that the session will be started ONLY if you read or write from it.
     session: true
 
+    cache:
+        pools:
+            inventory.storage:
+                adapter: cache.adapter.redis
+                provider: 'redis://%env(REDIS_URL)%'
+
     #esi: true
     #fragments: true
 

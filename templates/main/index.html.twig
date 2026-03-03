@@ -1,0 +1,36 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+    <div class="container mt-5">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h1>Products</h1>
+            <div>
+                <span class="badge bg-secondary">Logged in as: {{ app.user.userIdentifier }}</span>
+                <a href="{{ path('app_logout') }}" class="btn btn-outline-danger btn-sm">Вийти</a>
+            </div>
+        </div>
+
+        <div class="row">
+            {% for product in products %}
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100 shadow-sm">
+                        <div class="card-body">
+                            <h5 class="card-title">{{ product.name }}</h5>
+                            <p class="card-text">
+                                Stock:
+                                <span class="badge {{ stocks[product.id] > 0 ? 'bg-success' : 'bg-danger' }}">
+                                {{ stocks[product.id] }}
+                            </span>
+                            </p>
+                            <a href="{{ path('app_product', {id: product.id}) }}" class="btn btn-primary w-100">
+                                Details
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            {% else %}
+                <div class="alert alert-warning">No products</div>
+            {% endfor %}
+        </div>
+    </div>
+{% endblock %}
